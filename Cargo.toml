@@ -1,0 +1,17 @@
+[package]
+name = "kuro-auto-signin-cfworker"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = "*"
+console_error_panic_hook = "*"
+serde = { version = "*", features = ["derive"] }
+serde_json = "*"
+uuid = { version = "*", features = ["v4", "js"] }
+
+# 仅用于拼表单 body
+urlencoding = "*"

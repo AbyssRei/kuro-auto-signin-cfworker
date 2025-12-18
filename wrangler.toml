@@ -1,0 +1,18 @@
+name = "kuro-auto-signin"
+main = "build/worker/shim.mjs"
+compatibility_date = "2025-12-18"
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[triggers]
+# 示例：每天 07:01 运行（UTC 时间；可按需修改）
+crons = ["1 7 * * *"]
+
+[vars]
+# 多账号 JSON（建议改用 wrangler secret 设置）
+# KURO_USERS='[{"name":"u1","token":"...","auto_reple_sign":true}]'
+KURO_USERS = "[]"
+
+# 可选：将结果 POST 到一个 webhook（比如你自己的服务/群机器人等）
+PUSH_WEBHOOK_URL = ""
